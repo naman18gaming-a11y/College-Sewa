@@ -110,7 +110,7 @@ A production-ready Flutter super app for college students featuring AI assistanc
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/college-sewa.git
+   git clone https://github.com/naman18gaming-a11y/college-sewa.git
    cd college-sewa
    ```
 
