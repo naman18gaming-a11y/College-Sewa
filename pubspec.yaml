@@ -1,0 +1,62 @@
+name: college_sewa
+description: College Sewa – The Ultimate Campus Super App
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.19.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Kept deliberately: the app never writes `CupertinoIcons.x` itself, but the
+  # release font check still expects `packages/cupertino_icons/CupertinoIcons`
+  # (transitive widgets reference it and rely on the app to supply the font).
+  # Removing it makes `flutter build web` warn that the font is missing.
+  cupertino_icons: ^1.0.6
+  get: ^4.6.6
+  google_fonts: ^6.2.1
+  fl_chart: ^0.69.0
+  percent_indicator: ^4.2.3
+  qr_flutter: ^4.1.0
+  url_launcher: ^6.3.0
+  intl: ^0.19.0
+  http: ^1.2.2
+  flutter_animate: ^4.5.0
+  gap: ^3.0.1
+  shared_preferences: ^2.3.2
+  uuid: ^4.5.1
+  flutter_local_notifications: ^17.2.3
+  characters: ^1.3.0
+  supabase_flutter: ^2.5.6
+  file_picker: ^8.1.2
+  pdfx: ^2.9.0
+  printing: ^5.13.4
+  pdf: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/logos/
+    - assets/illustrations/
+    - assets/avatars/
+    - assets/animations/
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: assets/fonts/Inter-Regular.ttf
+  #       - asset: assets/fonts/Inter-Medium.ttf
+  #         weight: 500
+  #       - asset: assets/fonts/Inter-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Inter-Bold.ttf
+  #         weight: 700
+  #       - asset: assets/fonts/Inter-ExtraBold.ttf
+  #         weight: 800

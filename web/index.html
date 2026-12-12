@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="college_sewa">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>college_sewa</title>
+  <link rel="manifest" href="manifest.json">
+</head><body>
+  <!-- pdfx (in-app PDF viewer) — self-hosted pdf.js v4.6.82 -->
+  <script src="pdfjs/pdf.min.mjs" type="module"></script>
+  <script type="module">
+    var { pdfjsLib } = globalThis;
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdfjs/pdf.worker.min.mjs';
+
+    var pdfRenderOptions = {
+      cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/cmaps/',
+      cMapPacked: true,
+    }
+
+    // College Sewa — PDF text extraction (seating plan seat parsing).
+    // Takes a Uint8Array, returns an array of per-page text strings with
+    // lines rebuilt in reading order (y descending, x ascending).
+    window.sewaExtractPdfText = async function (bytes) {
+      var doc = await pdfjsLib.getDocument({ data: bytes }).promise;
+      var pages = [];
+      for (var p = 1; p <= doc.numPages; p++) {
+        var page = await doc.getPage(p);
+        var tc = await page.getTextContent();
+        var byY = new Map();
+        for (var it of tc.items) {
+          if (!it.str || !it.str.trim()) continue;
+          var y = Math.round(it.transform[5] / 3) * 3; // 3px line tolerance
+          if (!byY.has(y)) byY.set(y, []);
+          byY.get(y).push(it);
+        }
+        var ys = Array.from(byY.keys()).sort(function (a, b) { return b - a; });
+        var lines = [];
+        for (var y of ys) {
+          var items = byY.get(y).sort(function (a, b) { return a.transform[4] - b.transform[4]; });
+          lines.push(items.map(function (i) { return i.str; }).join(' ').replace(/\s+/g, ' ').trim());
+        }
+        pages.push(lines.join('\n'));
+      }
+      return pages;
+    };
+  </script>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
